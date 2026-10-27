@@ -1,36 +1,63 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🕵️ Agente Secreto
 
-## Getting Started
+> **Shhh... hay oportunidades por descubrir.**
 
-First, run the development server:
+Agente Secreto es una aplicación privada en desarrollo, pensada para investigar potenciales clientes, detectar oportunidades comerciales y explorar mejoras de accesibilidad web.
+
+La idea es reunir en un solo lugar la investigación, el análisis y el seguimiento de posibles proyectos de desarrollo web y accesibilidad.
+
+## 🎯 Objetivos
+
+- 🔎 Encontrar potenciales clientes.
+- ♿ Identificar oportunidades de mejora en accesibilidad web.
+- 💻 Detectar posibles necesidades de desarrollo web.
+- 📊 Organizar empresas y oportunidades comerciales.
+- ✉️ Preparar mensajes personalizados para revisar antes de enviarlos.
+
+## 🛠️ Tecnologías
+
+- **Next.js** — aplicación web.
+- **React + TypeScript** — interfaz y lógica.
+- **Bootstrap** — estilos.
+- **Supabase** — autenticación y futura base de datos.
+
+## 🚧 Estado del proyecto
+
+En desarrollo.
+
+Actualmente cuenta con:
+
+- Pantalla de acceso.
+- Inicio y cierre de sesión con Supabase Auth.
+- Protección del dashboard mediante validación de sesión en el servidor.
+
+Las búsquedas automatizadas, los análisis de accesibilidad y la gestión de oportunidades están pendientes de implementación.
+
+## 💻 Desarrollo local
+
+Instalá las dependencias:
+
+```bash
+npm install
+```
+
+Configurá las variables de entorno en `.env.local`:
+
+```env
+NEXT_PUBLIC_SUPABASE_URL=tu_url_de_supabase
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=tu_clave_publica
+```
+
+Iniciá el servidor de desarrollo:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abrí [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 🔐 Acceso
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Aplicación privada, sin registro público. Los usuarios se administran desde Supabase.
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+**Agente Secreto — una misión a la vez.** 🕶️

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import logo from "./Logo_agente.png";
+import LoginForm from "./login-form";
 
 export default function Home() {
   return (
@@ -16,33 +17,7 @@ export default function Home() {
 
         <h1>AGENTE SECRETO</h1>
         <p className="login-subtitle">Acceso restringido</p>
-
-        <form className="login-form">
-          <input
-            type="email"
-            name="email"
-            className="form-control"
-            placeholder="Correo electrónico"
-            aria-label="Correo electrónico"
-            autoComplete="username"
-            required
-          />
-
-          <input
-            type="password"
-            name="password"
-            className="form-control"
-            placeholder="Contraseña"
-            aria-label="Contraseña"
-            autoComplete="current-password"
-            required
-          />
-
-          <button type="submit" className="btn login-button">
-            ENTRAR
-          </button>
-        </form>
-
+        <LoginForm />
         <p className="login-footer">Solo personal autorizado.</p>
       </section>
     </main>
