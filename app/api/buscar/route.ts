@@ -1,4 +1,4 @@
-
+import { clasificarResultados } from "@/lib/extractores/clasificarResultados";
 import { NextResponse } from "next/server";
 
 export async function GET(request: Request) {
@@ -15,10 +15,10 @@ export async function GET(request: Request) {
     
     const consulta =
         new URL(request.url).searchParams.get("q")?.trim() ||
-        "carpinterías de Colonia del Sacramento en Google Maps";
+        "estudios contables de Colonia del Sacramento";
 
     url.searchParams.set("q", consulta);
-    url.searchParams.set("count", "5");
+    url.searchParams.set("count", "20");
 
     try {
         const respuesta = await fetch(url, {
@@ -55,8 +55,11 @@ export async function GET(request: Request) {
             })
         );
 
-        return NextResponse.json({ resultados });
-    } catch (error) {
+const resultadosClasificados = clasificarResultados(resultados);
+
+return NextResponse.json({
+  resultados: resultadosClasificados,
+});    } catch (error) {
         console.error("Error al conectar con Brave:", error);
 
         return NextResponse.json(

@@ -1,9 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import LogoutButton from "../logout-button";
-import { empresas, etiquetasEstado } from "../../lib/empresas";
+import { etiquetasEstado } from "../../lib/empresas";
+import { createClient } from "../../lib/supabase/client";
 
 const secciones = [
   {
@@ -31,6 +32,9 @@ const resumen = [
 ] as const;
 
 export default function DashboardPage() {
+  const [empresas, setEmpresas] = useState<any[]>([]);
+const [cargando, setCargando] = useState(true);
+const [error, setError] = useState("");
   const [busqueda, setBusqueda] = useState("");
 
   const empresasFiltradas = empresas.filter((empresa) => {
@@ -43,6 +47,72 @@ export default function DashboardPage() {
       empresa.servicio,
     ].some((dato) => dato.toLowerCase().includes(texto));
   });
+
+  useEffect(() => {
+  async function cargarEmpresas() {
+    const supabase = createClient();
+
+    const { data, error } = await supabase
+      .from("companies")
+     .select(`
+     id,
+      name,
+      industry,
+       city,
+      country,
+      phone,
+      email,
+      website_url,
+      description,
+      opportunities (
+    id,
+    services,
+    status,
+    score,
+    notes
+  ),
+    company_services (
+    id,
+    service_name,
+    status,
+    notes
+  )
+    `);
+
+    if (error) {
+      setError(error.message);
+      setCargando(false);
+      return;
+    }
+
+setEmpresas(
+  (data ?? []).map((empresa) => {
+    const oportunidad = empresa.opportunities?.[0];
+    const servicios = empresa.company_services ?? [];
+
+    return {
+      id: empresa.id,
+      nombre: empresa.name,
+      rubro: empresa.industry ?? "Sin rubro",
+      ubicacion: [empresa.city, empresa.country]
+        .filter(Boolean)
+        .join(", "),
+      telefono: empresa.phone ?? "No encontrado",
+      email: empresa.email ?? "No encontrado",
+      web: empresa.website_url ?? "No se encontró un sitio web propio",
+      estado: oportunidad?.status ?? "pending",
+      servicio:
+        servicios.map((servicio) => servicio.service_name).join(", ") ||
+        oportunidad?.services?.join(", ") ||
+        "Sin servicios definidos",
+      descripcion: empresa.description ?? "",
+    };
+  })
+);    setCargando(false);
+  }
+
+  cargarEmpresas();
+}, []);
 
   return (
     <main className="container py-4 py-md-5">
